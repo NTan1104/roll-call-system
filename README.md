@@ -68,6 +68,7 @@ Mặc định chạy tại http://127.0.0.1:5000/
 
    - Trên giao diện trang chủ, tại khu vực **“Tải danh sách”**, nhấn **Chọn file**.
    - Chọn file `.xls` theo mẫu nhà trường.
+   - ![Chọn file Excel mẫu](image/README/1.jpg)
    - Nhấn **Tải lên**.
    - Ứng dụng đọc dữ liệu bắt đầu từ dòng 13 (`header=12`), các cột sẽ được map: **STT, MSSV, Ho_dem, Ten, Gioi_tinh, Ngay_sinh**.
    - Danh sách sinh viên sẽ được hiển thị ngay bên dưới, gồm các cột: **MSSV, Họ tên, Giới tính, Ngày sinh, Trạng thái**.
@@ -86,11 +87,13 @@ Mặc định chạy tại http://127.0.0.1:5000/
      - Chọn ảnh thẻ có barcode
      - Nhấn **Upload** để quét
      - Hệ thống tự đọc barcode và điểm danh.
+  - ![Tải ảnh thẻ](image/README/8.jpg)
 
    - **Cách 3: Điểm danh thủ công trên Web** (trường hợp quên thẻ hoặc thẻ hư):
      - Tại mỗi dòng sinh viên có thể nhấn nút **Điểm danh** để:
        - Ghi trạng thái **“Có mặt”**
        - Ghi thời gian hiện tại (`dd/MM/yyyy HH:mm:ss`)
+    - ![Điểm danh thủ công](image/README/8.jpg)
 
 ### 3. Xem danh sách sinh viên
 
@@ -101,6 +104,7 @@ Mặc định chạy tại http://127.0.0.1:5000/
      - Ngày sinh
      - Trạng thái (**Có mặt** / **Vắng mặt**)
      - Thời gian điểm danh
+   - ![Danh sách sinh viên](image/README/2.jpg)
    - Khi có người được quét thành công, hệ thống cập nhật **real-time**.
 
 ### 4. Xem thống kê điểm danh
@@ -109,11 +113,15 @@ Mặc định chạy tại http://127.0.0.1:5000/
      - Tổng số sinh viên
      - Số đã điểm danh
      - Số vắng
+   - ![Thống kê điểm danh](image/README/3.jpg)
 
 ### 5. Quản lý, Tìm kiếm và Lọc danh sách
 
    - **Ô tìm kiếm:** Nhập tên, mã số sinh viên, giới tính, ngày sinh để tìm nhanh một người cụ thể.
+   - ![Tìm kiếm](image/README/7.jpg)
    - **Bộ lọc trạng thái:** Sử dụng menu thả xuống để hiển thị danh sách theo tiêu chí **“Có mặt”** hoặc **“Vắng mặt”**.
+   - ![Vắng mặt](image/README/5.jpg)
+   - ![Có mặt](image/README/6.jpg)
 
 ### 6. Xuất báo cáo điểm danh (.xlsx)
 
@@ -130,6 +138,7 @@ Mặc định chạy tại http://127.0.0.1:5000/
      - Ngày sinh
      - Trạng thái
      - Thời gian điểm danh
+  - ![File báo cáo](image/README/4.jpg)
 
 ## 6) Ghi chú quan trọng
 
