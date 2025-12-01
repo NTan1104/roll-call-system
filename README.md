@@ -81,6 +81,7 @@ Mặc định chạy tại http://127.0.0.1:5000/
      - Tại phần “Quét thẻ sinh viên”, nhấn **Bật camera**.
      - Đưa thẻ sinh viên vào khung camera để hệ thống nhận dạng barcode.
      - Nếu nhận diện được, trạng thái sinh viên sẽ tự động chuyển thành **Có mặt**.
+  - ![Ảnh camara trực tiếp](image/README/10.jpg)
 
    - **Cách 2: Tải ảnh thẻ sinh viên**
      - Nhấn **Chọn ảnh**
