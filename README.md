@@ -87,7 +87,7 @@ Mặc định chạy tại http://127.0.0.1:5000/
      - Chọn ảnh thẻ có barcode
      - Nhấn **Upload** để quét
      - Hệ thống tự đọc barcode và điểm danh.
-  - ![Tải ảnh thẻ](image/README/8.jpg)
+  - ![Tải ảnh thẻ](image/README/9.jpg)
 
    - **Cách 3: Điểm danh thủ công trên Web** (trường hợp quên thẻ hoặc thẻ hư):
      - Tại mỗi dòng sinh viên có thể nhấn nút **Điểm danh** để:
@@ -118,10 +118,18 @@ Mặc định chạy tại http://127.0.0.1:5000/
 ### 5. Quản lý, Tìm kiếm và Lọc danh sách
 
    - **Ô tìm kiếm:** Nhập tên, mã số sinh viên, giới tính, ngày sinh để tìm nhanh một người cụ thể.
-   - ![Tìm kiếm](image/README/7.jpg)
+
+     ![Giao diện ô tìm kiếm](image/README/7.jpg)
+
    - **Bộ lọc trạng thái:** Sử dụng menu thả xuống để hiển thị danh sách theo tiêu chí **“Có mặt”** hoặc **“Vắng mặt”**.
-   - ![Vắng mặt](image/README/5.jpg)
-   - ![Có mặt](image/README/6.jpg)
+
+     Lọc danh sách sinh viên vắng mặt:
+     
+     ![Lọc danh sách vắng mặt](image/README/5.jpg)
+
+     Lọc danh sách sinh viên có mặt:
+     
+     ![Lọc danh sách có mặt](image/README/6.jpg)
 
 ### 6. Xuất báo cáo điểm danh (.xlsx)
 
