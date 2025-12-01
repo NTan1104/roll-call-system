@@ -64,45 +64,72 @@ Mặc định chạy tại http://127.0.0.1:5000/
 
 ## 5) Sử dụng
 
-1) Tải danh sách sinh viên
+### 1. Tải danh sách sinh viên (.xls)
 
-- Mở trang chủ (/) → chọn file .xls → Upload.
-- Ứng dụng đọc dữ liệu bắt đầu từ dòng 13 (header=12), các cột sẽ được map:
-  STT, MSSV, Ho_dem, Ten, Gioi_tinh, Ngay_sinh.
-- Dữ liệu lưu trong bộ nhớ (student_data) và DB chỉ lưu MSSV đã điểm danh.
+   - Trên giao diện trang chủ, tại khu vực **“Tải danh sách”**, nhấn **Chọn file**.
+   - Chọn file `.xls` theo mẫu nhà trường.
+   - Nhấn **Tải lên**.
+   - Ứng dụng đọc dữ liệu bắt đầu từ dòng 13 (`header=12`), các cột sẽ được map: **STT, MSSV, Ho_dem, Ten, Gioi_tinh, Ngay_sinh**.
+   - Danh sách sinh viên sẽ được hiển thị ngay bên dưới, gồm các cột: **MSSV, Họ tên, Giới tính, Ngày sinh, Trạng thái**.
 
-2) Quét ảnh để điểm danh
+### 2. Quét thẻ sinh viên để điểm danh
 
-- Gửi POST /scan với form-data: image=@<đường-dẫn-ảnh>
-  Ví dụ (PowerShell/curl):
-  ```powershell
-  curl -F "image=@D:\path\to\card.jpg" http://127.0.0.1:5000/scan
-  ```
-- Luồng xử lý:
-  - YOLO phát hiện vùng barcode → cắt ROI → pyzbar.decode → lấy chuỗi số MSSV.
-  - Đối chiếu với danh sách đã tải từ Excel.
-- Phản hồi mẫu:
-  - {"status":"present","student_id":"22646851","name":"Họ Tên"}  → Có trong danh sách.
-  - {"status":"not_found","student_id":"..."}                     → Barcode đọc được nhưng không có trong danh sách.
-  - {"status":"no_barcode"}                                      → Không tìm thấy barcode trong ảnh.
+**Có 3 cách để điểm danh:**
 
-3) Xem dữ liệu
+   - **Cách 1: Dùng camera trực tiếp**
+     - Tại phần “Quét thẻ sinh viên”, nhấn **Bật camera**.
+     - Đưa thẻ sinh viên vào khung camera để hệ thống nhận dạng barcode.
+     - Nếu nhận diện được, trạng thái sinh viên sẽ tự động chuyển thành **Có mặt**.
 
-- GET /get_students → JSON danh sách + trạng thái + thời gian.
-- GET /get_stats     → JSON thống kê.
+   - **Cách 2: Tải ảnh thẻ sinh viên**
+     - Nhấn **Chọn ảnh**
+     - Chọn ảnh thẻ có barcode
+     - Nhấn **Upload** để quét
+     - Hệ thống tự đọc barcode và điểm danh.
 
-4) Ghi điểm danh thủ công
+   - **Cách 3: Điểm danh thủ công trên Web** (trường hợp quên thẻ hoặc thẻ hư):
+     - Tại mỗi dòng sinh viên có thể nhấn nút **Điểm danh** để:
+       - Ghi trạng thái **“Có mặt”**
+       - Ghi thời gian hiện tại (`dd/MM/yyyy HH:mm:ss`)
 
-- POST /mark_attendance với JSON: {"mssv":"22646851"}.
-- Thời gian được lưu và trả về theo định dạng dd/MM/yyyy HH:mm:ss.
+### 3. Xem danh sách sinh viên
 
-5) Xuất báo cáo
+   - Sau khi upload Excel, danh sách sinh viên hiển thị ở phần **“Danh sách điểm danh”**, gồm:
+     - MSSV
+     - Họ tên
+     - Giới tính
+     - Ngày sinh
+     - Trạng thái (**Có mặt** / **Vắng mặt**)
+     - Thời gian điểm danh
+   - Khi có người được quét thành công, hệ thống cập nhật **real-time**.
 
-- GET /export_full  → Tải file danh_sach_diem_danh.xlsx.
+### 4. Xem thống kê điểm danh
 
-6) Reset dữ liệu
+   - Khu vực **“Thống kê”** ở cuối trang cho biết:
+     - Tổng số sinh viên
+     - Số đã điểm danh
+     - Số vắng
 
-- POST /reset_data  → Xóa attendance trong DB và xóa file Excel gốc (nếu có).
+### 5. Quản lý, Tìm kiếm và Lọc danh sách
+
+   - **Ô tìm kiếm:** Nhập tên, mã số sinh viên, giới tính, ngày sinh để tìm nhanh một người cụ thể.
+   - **Bộ lọc trạng thái:** Sử dụng menu thả xuống để hiển thị danh sách theo tiêu chí **“Có mặt”** hoặc **“Vắng mặt”**.
+
+### 6. Xuất báo cáo điểm danh (.xlsx)
+
+   - Nhấn **Xuất Excel**, hệ thống sẽ tạo file:
+
+     ```
+     danh_sach_diem_danh.xlsx
+     ```
+
+   - **File bao gồm các cột:**
+     - MSSV
+     - Họ tên
+     - Giới tính
+     - Ngày sinh
+     - Trạng thái
+     - Thời gian điểm danh
 
 ## 6) Ghi chú quan trọng
 
